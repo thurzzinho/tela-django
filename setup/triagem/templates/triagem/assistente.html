@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Assistente de saúde - Saúde Fácil</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .tela {
+            width: 380px;
+            background-color: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Cabeçalho */
+        .topo {
+            background-color: #ffffff;
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topo-esquerda {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .voltar {
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            color: #162d4c;
+        }
+
+        .titulo {
+            font-size: 18px;
+            font-weight: bold;
+            color: #162d4c;
+            margin: 0;
+        }
+
+        .subtitulo {
+            font-size: 13px;
+            color: #15803d;
+            margin: 2px 0 0 0;
+        }
+
+        .botao-192 {
+            background-color: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Área das mensagens */
+        .chat {
+            padding: 15px;
+            min-height: 360px;
+            max-height: 420px;
+            overflow-y: auto;
+        }
+
+        .msg-bot {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            color: #1f2937;
+            font-size: 14px;
+            max-width: 85%;
+        }
+
+        .msg-paciente {
+            background-color: #162d4c;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            margin-left: auto;
+            font-size: 14px;
+            max-width: 75%;
+        }
+
+        .especialidade {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 4px 8px;
+            background-color: #dcfce7;
+            color: #166534;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .limpar {
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* Botões de sintomas e campo de texto */
+        .controles {
+            padding: 12px 15px;
+            border-top: 1px solid #e5e7eb;
+            background-color: #ffffff;
+        }
+
+        .lista-sintomas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .btn-sintoma {
+            background-color: #ffffff;
+            color: #162d4c;
+            border: 1px solid #162d4c;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-sintoma:hover {
+            background-color: #162d4c;
+            color: #ffffff;
+        }
+
+        .form-texto {
+            display: flex;
+            gap: 6px;
+        }
+
+        .campo-texto {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #9ca3af;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn-enviar {
+            background-color: #162d4c;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Menu inferior */
+        .menu-inferior {
+            display: flex;
+            justify-content: space-around;
+            background-color: #ffffff;
+            border-top: 1px solid #d1d5db;
+            padding: 10px 5px;
+        }
+
+        .menu-item {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 13px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .menu-item.ativo {
+            background-color: #facc15;
+            color: #111827;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="tela">
+        <!-- Cabeçalho -->
+        <div class="topo">
+            <div class="topo-esquerda">
+                <a href="{% url 'inicio' %}" class="voltar">&lt;</a>
+                <div>
+                    <p class="titulo">Assistente de saúde</p>
+                    <p class="subtitulo">Online · ajuda a escolher o médico</p>
+                </div>
+            </div>
+            <a href="tel:192" class="botao-192">192</a>
+        </div>
+
+        <!-- Conversa -->
+        <div class="chat">
+            <div class="msg-bot">
+                Olá, Maria José! Sou o assistente do Saúde Fácil.
+            </div>
+            <div class="msg-bot">
+                Conte com suas palavras o que você está sentindo, ou toque em uma das opções abaixo.
+            </div>
+
+            {% for msg in mensagens %}
+                {% if msg.remetente == 'paciente' %}
+                    <div class="msg-paciente">{{ msg.texto }}</div>
+                {% else %}
+                    <div class="msg-bot">
+                        {{ msg.texto }}
+                        <br>
+                        <span class="especialidade">Médico indicado: {{ msg.especialidade_indicada }}</span>
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <a href="{% url 'limpar_conversa' %}" class="limpar">Limpar conversa</a>
+        </div>
+
+        <!-- Opções de sintomas (do banco) e campo para digitar -->
+        <div class="controles">
+            <form method="post" class="lista-sintomas">
+                {% csrf_token %}
+                {% for s in sintomas %}
+                    <button type="submit" name="sintoma_id" value="{{ s.id }}" class="btn-sintoma">
+                        {{ s.nome }}
+                    </button>
+                {% endfor %}
+            </form>
+
+            <form method="post" class="form-texto">
+                {% csrf_token %}
+                <input type="text" name="mensagem" class="campo-texto" placeholder="Escreva o que você sente">
+                <button type="submit" class="btn-enviar">Enviar</button>
+            </form>
+        </div>
+
+        <!-- Menu de navegação inferior -->
+        <div class="menu-inferior">
+            <a href="{% url 'inicio' %}" class="menu-item">Início</a>
+            <a href="{% url 'assistente_triagem' %}" class="menu-item ativo">Marcar</a>
+            <a href="{% url 'consultas' %}" class="menu-item">Consultas</a>
+            <a href="{% url 'perfil' %}" class="menu-item">Perfil</a>
+        </div>
+    </div>
+</body>
+</html>
