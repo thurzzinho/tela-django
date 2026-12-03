@@ -1,6 +1,6 @@
 # Saúde Fácil — Assistente de Saúde (Pré-Triagem)
 
-Projeto desenvolvido em **Django** como parte da atividade **AVA2 - Implementação Django com o PI (Projeto Integrador) da UC: engenharia de Software**.
+Projeto desenvolvido em **Django** como parte da atividade **AVA2 - Implementação Django com o PI (Projeto Integrador) da UC: Engenharia de Software**.
 
 ## Sobre o Projeto
 
@@ -49,8 +49,8 @@ setup/
 
 1. **Clone o repositório e entre na pasta:**
    ```bash
-   git clone <URL_DO_REPOSITORIO>
-   cd <NOME_DA_PASTA>
+   git clone https://github.com/thurzzinho/tela-django.git
+   cd tela-django
    ```
 
 2. **Crie e ative o ambiente virtual:**
