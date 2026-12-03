@@ -1,6 +1,6 @@
 # Saúde Fácil — Assistente de Saúde (Pré-Triagem)
 
-Projeto desenvolvido em **Django** como parte da atividade **AVA2 - Implementação Django com o PI (Projeto Integrador)**.
+Projeto desenvolvido em **Django** como parte da atividade **AVA2 - Implementação Django com o PI (Projeto Integrador) da UC: engenharia de Software**.
 
 ## Sobre o Projeto
 
